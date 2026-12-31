@@ -1,0 +1,78 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      SPAREQUEUE_NEED_SANDBOX: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Format and dependencies
+        run: |
+          files=$(gofmt -l cmd internal)
+          if [ -n "$files" ]; then printf '%s\n' "$files"; exit 1; fi
+          modules=$(GOPROXY=off go list -mod=readonly -m all)
+          test "$modules" = "$(go list -m)"
+      - name: Bubblewrap
+        if: runner.os == 'Linux'
+        working-directory: ${{ runner.temp }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+      - name: Vet
+        run: go vet ./...
+      - name: Race tests
+        run: |
+          # Keep UNIX socket names short on both systems.
+          TMPDIR=$(mktemp -d /tmp/sq.XXXXXXXX)
+          export TMPDIR
+          go test -race ./...
+      - name: Binary
+        run: CGO_ENABLED=0 go build -trimpath -o "$RUNNER_TEMP/sq" ./cmd/sq
+
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Static CLI on glibc and musl
+        run: |
+          CGO_ENABLED=0 go build -trimpath -o "$RUNNER_TEMP/sq" ./cmd/sq
+          for image in archlinux:latest debian:stable-slim ubuntu:24.04 fedora:latest opensuse/tumbleweed:latest alpine:latest; do
+            docker run --rm --read-only --network none --cap-drop ALL --user 1000:1000 \
+              --tmpfs /tmp:mode=1777 -e HOME=/tmp/home -v "$RUNNER_TEMP/sq:/sq:ro" \
+              --entrypoint /bin/sh "$image" -eu -c '
+                umask 077
+                mkdir -p "$HOME/.config/sparequeue"
+                echo "{\"hub\":{}}" > "$HOME/.config/sparequeue/config.json"
+                /sq version
+                echo hello | /sq add --kind task first -
+                /sq show --json first | grep -q "\"phase\":\"waiting\""
+                /sq remove first
+              '
+          done

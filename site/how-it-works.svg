@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>One queue, three computers</title>
+  <desc>The free desktop takes the next code review from the hub. Reports from the tower and the laptop return along the dashed lines.</desc>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".85" fill="#2b3744"/>
+    </pattern>
+    <path id="code" d="m-8-6-7 6 7 6m16-12 7 6-7 6M2.5-9l-5 18" stroke="#18232d" stroke-width="2.6"/>
+    <g id="report">
+      <path d="M-13-17H5l8 8v26h-26Z" fill="#dbe3e9"/>
+      <path d="M5-17v8h8" fill="#8a9aa9"/>
+      <path d="M-7-8h6M-7-3H7M-7 2H4" stroke="#3c4c5b" stroke-width="1.8"/>
+      <path d="M-7 9q2-4 4 0t4 0 4 0" stroke="#ee674e" stroke-width="2"/>
+    </g>
+    <path id="out" d="M0-4.5 9 0 0 4.5Z" fill="#9dabb9"/>
+    <path id="in" d="M0-4.5-9 0 0 4.5Z" fill="#ccd6df"/>
+    <g id="ports" stroke-linecap="butt">
+      <path d="M0 0h8m5 0h8" stroke="#0b1119" stroke-width="3.5"/>
+      <path d="M1 .5h6m7 0h6" stroke="#5a6d7e" stroke-width=".85"/>
+    </g>
+  </defs>
+
+  <rect x="8" y="8" width="464" height="400" fill="url(#grid)"/>
+  <!-- Reviews out and findings back -->
+  <g stroke-width="1.6">
+    <path d="M131 163h40a21 21 0 0 0 21-21V75a21 21 0 0 1 21-21h119M118 251q0 18 18 18h35a21 21 0 0 1 21 21v56a21 21 0 0 0 21 21h99" stroke="#748597"/>
+    <path d="M344 102H245a21 21 0 0 0-21 21v43a21 21 0 0 1-21 21h-73M345 318H245a21 21 0 0 1-21-21v-31a21 21 0 0 0-21-21h-27" stroke="#adbbc7" stroke-dasharray="4 6"/>
+  </g>
+  <use href="#out" x="331" y="54"/>
+  <use href="#out" x="311" y="367"/>
+  <use href="#in" x="131" y="187"/>
+  <use href="#in" x="177" y="245"/>
+  <use href="#report" x="278" y="102"/>
+  <use href="#report" x="278" y="318"/>
+
+  <!-- Code stack -->
+  <path d="M63 96h55l14 14v58H63Z" fill="#495b6d" stroke="#8c9aa9"/>
+  <path d="M53 106h55l14 14v58H53Z" fill="#8799a9" stroke="#14222e"/>
+  <path d="M43 116h55l14 14v58H43Z" fill="#e8eef2" stroke="#1c2936"/>
+  <path d="M98 116v14h14" fill="#a4b3c1"/>
+  <use href="#code" transform="translate(77 142) scale(1.12)"/>
+  <path d="M58 164h39m-39 8h23" stroke="#718395" stroke-width="3"/>
+
+  <!-- Hub -->
+  <g transform="translate(0 -6)" stroke="#899aa9" stroke-width="1.2">
+    <path d="M14 222 51 200.4 163 216.6v25.6q0 1.4-1.2 2.1L127 266 15.5 249.2Q14 249 14 247.5Z" fill="#202b37"/>
+    <path d="M14 222 51 200.4 163 216.6 127 238.6Z" fill="#607182"/>
+    <path d="M14 222 127 238.6V266L15.5 249.2Q14 249 14 247.5Z" fill="#3c4b5b"/>
+    <path d="m51 205 101 14.7" stroke="#455665"/>
+    <path d="m14 222 113 16.6" stroke="#c5d2de"/>
+    <path d="m134 243 22-13.5m-22 18 22-13.5m-22 18 22-13.5" stroke="#0b1119" stroke-width="2"/>
+    <g transform="matrix(1 .148 0 1 14 222)" stroke="none">
+      <text x="10" y="17.5" font-family="monospace" font-size="14" fill="#edf1f3">queue</text>
+      <use href="#ports" x="72" y="14"/>
+      <circle cx="103" cy="14" r="1.8" fill="#dce6ed"/>
+    </g>
+  </g>
+
+  <!-- Workstation -->
+  <g stroke="#899aa9" stroke-width="1.2">
+    <path d="M352 39 401 10.3 452 16.6v99.5l-48 31-52-7Z" fill="#202b37"/>
+    <path d="M352 39 401 10.3 452 16.6 404 45.6Z" fill="#607182"/>
+    <path d="M352 39 404 45.6v101.5l-52-7Z" fill="#3c4b5b"/>
+    <path d="m358 39.7 48-28.4" stroke="#415262"/>
+    <path d="m352 39 52 6.6" stroke="#c5d2de"/>
+    <path d="M409 43.5v94.5l42-27M409 49l42-25.5" stroke="#111b26"/>
+    <path d="M416 78v25m4-27.5v25m4-27.5v25m4-27.5v25m4-27.5v25m4-27.5v25m4-27.5v25m4-27.5v25" stroke="#101821" stroke-width="1.7"/>
+    <path d="M414 52v.1m0 77v.1" stroke="#526575" stroke-width="2.3"/>
+    <path d="m353 68 50 6.5" stroke="#14202b"/>
+    <use href="#ports" transform="matrix(1 .128 0 1 361 55)"/>
+    <circle cx="394" cy="59" r="2.5" stroke="#96a8b8" fill="#1d2834"/>
+    <path d="M360 88v41m4-40.5v41m4-40.5v41m4-40.5v41m4-40.5v41m4-40.5v41m4-40.5v41m4-40.5v41m4-40.5v41m4-40.5v41" stroke="#192632" stroke-width="1.8"/>
+  </g>
+
+  <!-- Next job -->
+  <path d="M164 216h144" stroke="#ff8b70" stroke-width="2"/>
+  <path d="m308 210 11 6-11 6Z" fill="#ff8b70"/>
+  <path d="M223 190h33l12 12v40h-45Z" fill="#ff8b70"/>
+  <path d="M256 190v12h12" fill="#b95845"/>
+  <use href="#code" transform="translate(245.5 218) scale(.96)"/>
+
+  <!-- Available desktop -->
+  <g stroke="#8799aa" stroke-width="1.2">
+    <path d="m330 208 43-28 87 12v24.6q0 1.4-1.2 2.2l-40.8 27.9-86.5-12.5q-1.5-.2-1.5-1.7Z" fill="#202b37"/>
+    <path d="m330 208 43-28 87 12-42 28.5Z" fill="#607182"/>
+    <path d="m330 208 88 12.5v26.2l-86.5-12.5q-1.5-.2-1.5-1.7Z" fill="#3c4b5b"/>
+    <path d="m330 208 88 12.5 42-28.5" stroke="#ff8b70" stroke-width="1.6"/>
+    <path d="m425 225 28-19m-28 23 28-19m-28 23 28-19" stroke="#0b1119" stroke-width="2"/>
+    <g transform="matrix(1 .142 0 1 330 208)" stroke="none">
+      <rect x="7" y="4.5" width="48" height="17" rx="1.5" fill="#101820"/>
+      <text x="14" y="17.5" fill="#ff8b70" font-size="14" font-family="monospace">free</text>
+      <path d="M63 13h7" stroke="#101820" stroke-width="2.5"/>
+      <circle cx="80" cy="13" r="2" fill="#ff8b70"/>
+    </g>
+  </g>
+
+  <!-- Laptop -->
+  <g stroke="#92a3b4" stroke-width="1.2">
+    <path d="m316 379 36.3-26L460 369.7v4l-35 26.5L316 383Z" fill="#202b37"/>
+    <path d="m316 379 109 17.1v4.1L316 383Z" fill="#3c4b5b"/>
+    <path d="m316 379 36.3-26L460 369.7l-35 26.4Z" fill="#637586"/>
+    <path d="m316 379 109 17.1" stroke="#c5d2de"/>
+    <g transform="matrix(1 .155 -.91 .67 352 353)">
+      <g stroke="#172331" stroke-width="3.6" stroke-linecap="butt">
+        <path d="M9 5h91M9 10h91M9 15h91" stroke-dasharray="5.3 1.7"/>
+        <path d="M9 20h5m2 0h5m2 0h5m2 0h5m2 0h34m2 0h5m2 0h5m2 0h5m2 0h5"/>
+      </g>
+      <path d="M39 24h31v10H39Z" fill="#556777" stroke="#3b4c5d"/>
+    </g>
+    <path d="m352.3 353 6.6-70.5q.25-2.5 2.7-2.1l102.7 15.3q2.3.3 2.1 2.7l-6.4 71.3Z" fill="#101820"/>
+    <path d="m359 354 13 2m68 10.6 13 2" stroke="#344555" stroke-width="2.4"/>
+    <g transform="matrix(1 .15 -.092 1 359 280)">
+      <rect x="4" y="5" width="99" height="64" fill="#1b2834" stroke="none"/>
+      <circle cx="53.5" cy="2.6" r=".9" stroke="none" fill="#657686"/>
+      <path d="M15 15h15m5 0h22M21 22h26m6 0h23M21 29h11m5 0h24M27 36h17m6 0h35M27 43h27M21 50h15M15 57h40" stroke="#a1b1bf" stroke-width="2"/>
+      <path d="M50 40q2-3 4 0t4 0 4 0 4 0 4 0" stroke="#ff8b70" stroke-width="1.7"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>SpareQueue | A Multi-Machine Queue for Local Models</title>
+<meta name="description" content="A multi-machine queue for local models. Each computer with a free GPU takes the next job and reports its work back to the hub.">
+<link rel="canonical" href="https://sparequeue.ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpareQueue">
+<meta property="og:title" content="SpareQueue | A Multi-Machine Queue for Local Models">
+<meta property="og:description" content="A multi-machine queue for local models. Each computer with a free GPU takes the next job and reports its work back to the hub.">
+<meta property="og:url" content="https://sparequeue.ai/">
+<meta property="og:image" content="https://sparequeue.ai/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SpareQueue | A Multi-Machine Queue for Local Models">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap bar">
+  <a class="brand" href="./" aria-current="page"><img src="wordmark.svg" alt="SpareQueue"></a>
+  <nav aria-label="Primary">
+    <a href="#how">Hub</a>
+    <a href="#security">Protection</a>
+    <a href="#start">Start</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <div>
+      <h1>One Queue for Your <span class="mark">Free GPUs</span></h1>
+      <p class="lead">SpareQueue is a multi-machine queue for local models. Each computer with a free GPU takes the next job and reports its work back to the hub.</p>
+      <p class="actions">
+        <a class="button" href="#start">Get started</a>
+        <a href="https://github.com/ostermayer/sparequeue">View the code</a>
+      </p>
+      <p class="facts"><b>0</b> Go dependencies, <b>1</b> binary, <b>4</b> read-only tools</p>
+    </div>
+    <img src="how-it-works.svg" width="480" height="420" alt="The hub gives jobs to a tower, a small desktop computer and a laptop. The free desktop takes the next job, and the other two report their work back to the hub.">
+  </section>
+
+  <section class="wrap" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">A Central Coordination Hub</h2>
+    <p class="intro">We recommend that the central hub uses your strongest model to coordinate the results.</p>
+    <ol class="steps">
+      <li>
+        <h3>Queue</h3>
+        <p>Write a brief and add a job to the hub.</p>
+      </li>
+      <li>
+        <h3>Claim</h3>
+        <p>A free worker claims the oldest eligible job in the queue.</p>
+      </li>
+      <li>
+        <h3>Work</h3>
+        <p>The local model reads your brief and uses the tools you allow.</p>
+      </li>
+      <li>
+        <h3>Report</h3>
+        <p>The hub saves findings as they arrive or records a text answer.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="security" aria-labelledby="security-title">
+    <h2 id="security-title">Local Protection</h2>
+    <p class="intro">SpareQueue treats every model as untrusted. Only add workers you trust with the code in their jobs.</p>
+    <dl class="rows">
+      <div>
+        <dt>Offline Sandbox</dt>
+        <dd>Each worker runs its model in a sandbox. The sandbox blocks access to the network, files outside its rules and unrelated processes. SpareQueue uses <code>bwrap</code> on Linux and <code>sandbox-exec</code> on macOS.</dd>
+      </div>
+      <div>
+        <dt>Read-Only Tools</dt>
+        <dd>The model works on the code through up to four read-only tools. The hub runs <code>read</code>, <code>grep</code>, <code>find</code> and <code>ls</code> and reads the model output.</dd>
+      </div>
+      <div>
+        <dt>Worker Connections</dt>
+        <dd>Each remote worker opens one connection to the hub, over <code>ssh</code> or mutual TLS, and reports which model it offers. The hub never logs in to a worker.</dd>
+      </div>
+      <div>
+        <dt>Sandbox Test</dt>
+        <dd>Each worker tests its sandbox and refuses to load the model for a job until each test passes. If the tested files or the system version change, it runs a new test.</dd>
+      </div>
+      <div>
+        <dt>Custom Jobs</dt>
+        <dd>You describe a new kind of job in one small file. The file chooses from the tools that SpareQueue offers and never adds a new one.</dd>
+      </div>
+      <div>
+        <dt>Go Standard Library</dt>
+        <dd>SpareQueue uses Go and its standard library. It uses <code>git</code> for code jobs, <code>llama-server</code>, the local sandbox and <code>ssh</code> for workers that connect with it. System tools handle startup, power and notifications.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="wrap" id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Known Limits</h2>
+    <p class="warning"><strong>Local models are often wrong.</strong> Check each finding against the revision you submitted.</p>
+    <ul class="limits">
+      <li>SpareQueue never changes your code. The model suggests a fix, and you decide.</li>
+      <li>SpareQueue does not protect the hub from other programs of the same user.</li>
+      <li>SpareQueue does not ask for permission. You use it only for code that you may review.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Quick Start</h2>
+    <p class="intro"><strong class="status">In development.</strong> Follow the <a href="https://github.com/ostermayer/sparequeue/tree/main/docs">setup guides</a> first. Run these commands on the two computers.</p>
+    <div class="commands">
+      <div>
+        <h3>Hub</h3>
+        <dl>
+          <dt><code>sq invite</code></dt>
+          <dd>Starts the hub, prints a private invite, and asks for the worker's 6-digit code to approve it (or use <code>sq workers accept NAME CODE</code>).</dd>
+          <dt><code>sq review "Check the retry logic"</code></dt>
+          <dd>Queues a review of the current Git commit.</dd>
+          <dt><code>sq ask "Explain the retry rule"</code></dt>
+          <dd>Queues a text task without code.</dd>
+          <dt><code>sq show</code></dt>
+          <dd>Shows the newest job and its result.</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Worker</h3>
+        <dl>
+          <dt><code>sq join</code></dt>
+          <dd>Asks for the invite, shows a 6-digit code to type on the hub, and sets up a model.</dd>
+          <dt><code>sq start</code></dt>
+          <dd>Starts a background worker. It loads the model when a job arrives.</dd>
+          <dt><code>sq</code></dt>
+          <dd>Shows local status or the hub queue in your terminal.</dd>
+        </dl>
+      </div>
+    </div>
+    <ul class="links">
+      <li><a href="https://github.com/ostermayer/sparequeue">Code</a></li>
+      <li><a href="https://github.com/ostermayer/sparequeue/tree/main/docs">Documentation</a></li>
+      <li><a href="https://github.com/ostermayer/sparequeue/blob/main/SECURITY.md">Security policy</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap bar">
+  <a href="https://github.com/ostermayer/sparequeue/blob/main/LICENSE">MIT License</a>
+  <a href="https://github.com/ostermayer/sparequeue">GitHub</a>
+</footer>
+</body>
+</html>

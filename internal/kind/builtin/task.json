@@ -1,0 +1,7 @@
+{
+  "name": "task",
+  "instructions": "You do one task. The brief of the user describes it. Do exactly what the brief asks, and give one complete result.",
+  "tools": ["read", "grep", "find", "ls"],
+  "needs_code": false,
+  "result": "text"
+}

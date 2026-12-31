@@ -1,0 +1,7 @@
+{
+  "name": "review",
+  "instructions": "You review code. The brief of the user says what to look for. Read the code and follow the brief. Report only what you can support with a file and a line that you have read. Report each finding at once.",
+  "tools": ["read", "grep", "find", "ls"],
+  "needs_code": true,
+  "result": "findings"
+}
