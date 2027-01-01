@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -15,7 +16,7 @@ import (
 )
 
 func TestExistingModelDiscoveryFiltersSourcesAndPrivacy(t *testing.T) {
-	home := t.TempDir()
+	home := realTempDir(t)
 	t.Setenv("HOME", home)
 	t.Setenv("HF_HOME", "")
 	t.Setenv("HF_HUB_CACHE", "")
@@ -28,6 +29,9 @@ func TestExistingModelDiscoveryFiltersSourcesAndPrivacy(t *testing.T) {
 	hfBlobs := filepath.Join(hfRepo, "blobs")
 	hfSnap := filepath.Join(hfRepo, "snapshots", "abc")
 	llamaCache := filepath.Join(home, ".cache", "llama.cpp")
+	if runtime.GOOS == "darwin" {
+		llamaCache = filepath.Join(home, "Library", "Caches", "llama.cpp")
+	}
 	extraFolder := filepath.Join(home, "custom-models")
 	randomHome := filepath.Join(home, "Documents")
 

@@ -139,7 +139,7 @@ func TestHardPowerCutoffsActImmediatelyWithoutDebounce(t *testing.T) {
 }
 
 func TestExternalModelWithManagedLlamaAndUntestedFoundServer(t *testing.T) {
-	base := t.TempDir()
+	base := realTempDir(t)
 	stateDir := filepath.Join(base, "state")
 	extDir := filepath.Join(base, "external")
 	managedDir := setup.Installed(stateDir)

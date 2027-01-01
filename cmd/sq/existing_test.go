@@ -17,7 +17,10 @@ import (
 )
 
 func TestCLIExistingModelPathsAndSources(t *testing.T) {
-	home := t.TempDir()
+	home, err := filepath.EvalSymlinks(t.TempDir()) // on macOS /tmp is a link
+	if err != nil {
+		t.Fatal(err)
+	}
 	t.Setenv("HOME", home)
 	t.Setenv("HF_HOME", "")
 	t.Setenv("HF_HUB_CACHE", "")

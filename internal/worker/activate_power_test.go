@@ -13,9 +13,19 @@ import (
 	"github.com/ostermayer/sparequeue/internal/setup"
 )
 
+// realTempDir returns a temporary folder without links in its path. On macOS /tmp is a link.
+func realTempDir(t *testing.T) string {
+	t.Helper()
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	return dir
+}
+
 func writeFakeServerInBin(t *testing.T) string {
 	t.Helper()
-	binDir := filepath.Join(t.TempDir(), "bin")
+	binDir := filepath.Join(realTempDir(t), "bin")
 	if err := os.MkdirAll(binDir, 0o700); err != nil {
 		t.Fatal(err)
 	}

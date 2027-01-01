@@ -13,7 +13,7 @@ import (
 
 func TestCanRunSandboxTestUsesSharedServerResolverAndMarksUntested(t *testing.T) {
 	// Put a fake llama-server on PATH while leaving managed STATE/llama empty.
-	dir := t.TempDir()
+	dir := realTempDir(t)
 	binDir := filepath.Join(dir, "bin")
 	if err := os.MkdirAll(binDir, 0o700); err != nil {
 		t.Fatal(err)
